@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기말고사 공부방</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#182230;--muted:#687588;--line:#e5eaf1;--blue:#365cf5;--blue2:#edf1ff;--green:#16845b;--red:#d84b55;--shadow:0 10px 30px #1822300b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:#111b2d;color:white;padding:28px max(22px,calc((100% - 1180px)/2)) 24px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:#aab8d4;font-weight:800}.headrow{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}h1{font-size:30px;margin:7px 0 5px;letter-spacing:-1px}.sub{color:#b8c4d9;font-size:14px}.progressbox{min-width:220px}.progresslabel{display:flex;justify-content:space-between;font-size:12px;color:#c4cee0;margin-bottom:8px}.track{height:7px;border-radius:99px;background:#ffffff24;overflow:hidden}.fill{height:100%;width:0;background:#7ea0ff;border-radius:99px;transition:.25s}
+main{max-width:1180px;margin:24px auto;padding:0 20px 60px}.subjectbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.subject{border:1px solid var(--line);background:white;color:#526074;padding:11px 17px;border-radius:12px;font-weight:750;cursor:pointer}.subject.active{background:var(--blue);border-color:var(--blue);color:white}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}.side,.content{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.side{padding:16px;height:max-content;position:sticky;top:14px}.side h3{font-size:13px;margin:4px 8px 12px;color:var(--muted)}.navitem{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 11px;border-radius:9px;color:#48566a;cursor:pointer;font-size:13px;line-height:1.4}.navitem:hover,.navitem.active{background:var(--blue2);color:var(--blue);font-weight:750}
+.content{padding:24px;min-height:570px}.topline{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.kicker{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:.08em}.title{font-size:25px;letter-spacing:-.7px;margin:5px 0}.desc{color:var(--muted);font-size:13px;margin:0 0 20px}.tools{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750;cursor:pointer;color:#455267}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn:hover{filter:brightness(.97)}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;margin:2px 0 16px;font-size:14px;outline:none}.search:focus{border-color:#8da2ff;box-shadow:0 0 0 3px #365cf51a}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.card h4{margin:0 0 7px;font-size:14px}.card p{margin:0;color:#59677a;font-size:13px;line-height:1.7;white-space:pre-line}.tag{display:inline-block;font-size:10px;font-weight:800;color:#596b9c;background:#f0f3fa;padding:4px 7px;border-radius:6px;margin-bottom:8px}
+.note{padding:13px 15px;border-radius:12px;background:#f7f8fc;color:#59677a;font-size:12px;line-height:1.7;margin:14px 0}.sectionhead{font-size:15px;margin:20px 0 10px}.flash{background:#111b2d;color:white;border-radius:16px;padding:26px;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}.flash small{color:#9eacc5;font-size:11px;font-weight:800;letter-spacing:.1em}.flash strong{font-size:23px;margin:15px 0;line-height:1.4}.flash span{color:#b7c4da;font-size:12px}.flashcontrols{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:13px}.counter{font-size:12px;color:var(--muted);min-width:65px;text-align:center}
+.quizbox{border:1px solid var(--line);border-radius:14px;padding:18px}.qmeta{font-size:11px;color:var(--blue);font-weight:850}.question{font-size:17px;font-weight:800;line-height:1.55;margin:9px 0 15px}.choices{display:grid;gap:8px}.choice{padding:11px 13px;text-align:left;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer;color:#354256;font-size:13px}.choice.selected{border-color:var(--blue);background:var(--blue2)}.choice.correct{border-color:#5ab28b;background:#edfaf3}.choice.wrong{border-color:#e38a91;background:#fff1f2}.feedback{margin-top:12px;font-size:13px;line-height:1.6}.score{font-size:14px;font-weight:800;margin:12px 0}
+.hidden{display:none!important}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.footer{text-align:center;color:#98a2b2;font-size:11px;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.side nav{display:flex;overflow:auto;gap:5px}.navitem{white-space:nowrap;width:auto}.cards{grid-template-columns:1fr}.content{padding:17px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><div class="eyebrow">FINAL EXAM · STUDY ROOM</div><h1>기말고사 공부방</h1><div class="sub">과목별 핵심 정리 · 암기 카드 · 실전 퀴즈</div></div><div class="progressbox"><div class="progresslabel"><span>전체 학습 진행</span><b id="progressText">0%</b></div><div class="track"><div class="fill" id="progressFill"></div></div></div></div></header>
+<main>
+<div class="subjectbar" id="subjectbar"></div>
+<div class="layout"><aside class="side"><h3 id="sideTitle">단원</h3><nav id="nav"></nav></aside>
+<section class="content">
+<div class="topline"><div><div class="kicker" id="kicker">SUBJECT</div><h2 class="title" id="title">과목을 선택해</h2><p class="desc" id="desc">단원을 고르고 공부를 시작하자.</p></div><div class="tools"><button class="btn" id="notesBtn">핵심 정리</button><button class="btn" id="flashBtn">암기 카드</button><button class="btn primary" id="quizBtn">퀴즈 풀기</button></div></div>
+<input class="search" id="search" placeholder="현재 과목 내용 검색 (예: judicial review, FOIL, 스택)">
+<div id="notesView"></div><div id="flashView" class="hidden"></div><div id="quizView" class="hidden"></div>
+</section></div><div class="footer">수업 필기 기반 · 검색으로 개념을 빠르게 찾을 수 있어요</div>
+</main>
+<script>
+const subjects = [
+{ id:"eng",name:"영어",desc:"Life of the Party · The United States Supreme Court",units:[
+{title:"The United States Supreme Court",desc:"미국 연방대법원의 역할과 주요 판례",cards:[
+["연방대법원","미국 사법부의 최고 법원이며 헌법에 의해 설립되었다."],["구성 및 임명","대법관 9명으로 구성된다. 대통령이 지명하고 상원의 승인을 받아 임명된다."],["사건 심리","매년 약 1만 건 중 국가적으로 중요한 약 80건을 선별해 심리한다."],["법적 선례","하급 법원이 따라야 하는 법적 선례를 확립한다. 판결은 최종적이며 항소할 수 없다."],["헌법 해석","제기된 주장이 헌법의 지지를 받는지 헌법을 해석해 사건을 결정한다."],["Judicial Review","주법과 연방법을 위헌으로 선언할 수 있는 권한이다."],["의견서","다수파는 majority opinion, 소수파는 dissenting opinion을 작성한다."],["Unanimous vs. Majority","Unanimous는 9명 전원 동의, majority는 5대4처럼 다수결로 결정하는 것이다."],["Dred Scott v. Sandford (1857)","노예는 시민이 아니라 재산이라고 판단했다. 이후 수정헌법 제13조(1865)가 노예제를 폐지했다."],["Plessy v. Ferguson (1896)","분리 시설이 평등하게 제공된다면 인종 분리가 합헌이라는 separate but equal 논리를 내세웠다."],["Justice Harlan의 dissent","헌법은 color blind이며 시민 사이의 계급을 인정하지 않는다는 취지로 반대 의견을 냈다."],["Brown v. Board of Education (1954)","분리하되 평등 정책은 위헌이라고 판결해 Plessy 판결을 뒤집고 학교 인종 통합의 길을 열었다."],["Loving v. Virginia (1967)","인종 간 결혼을 금지한 법을 만장일치로 위헌이라고 판결했다."],["Miranda v. Arizona (1966)","체포된 용의자에게 묵비권과 변호사 선임권을 알려야 한다고 판결했다."],["Gideon v. Wainwright (1963)","연필로 쓴 청원서에서 시작되어, 중범죄 사건에서 경제적 여력이 없는 피고인의 국선 변호인 조력권을 확립했다."]
+],quiz:[
+["미국 연방대법관은 몇 명인가?",["7명","9명","11명","12명"],1,"대법관은 총 9명이다."],
+["대법관은 누가 지명하고 누가 승인하는가?",["의회가 지명, 대통령 승인","대통령 지명, 상원 승인","주지사 지명, 대법원 승인","국민 투표"],1,"대통령이 지명하고 상원이 승인한다."],
+["Judicial Review의 의미는?",["법률을 만드는 권한","법률을 위헌으로 선언하는 권한","대통령을 선출하는 권한","재판을 다시 신청하는 권한"],1,"주법과 연방법을 위헌으로 선언할 수 있는 권한이다."],
+["Separate but equal을 내세운 판례는?",["Brown","Loving","Plessy","Miranda"],2,"Plessy v. Ferguson(1896)이다."],
+["Plessy 판결을 뒤집은 판례는?",["Brown v. Board of Education","Gideon v. Wainwright","Dred Scott","Loving"],0,"Brown 판결은 학교 인종 분리가 위헌이라고 판단했다."],
+["체포 시 묵비권과 변호사 선임권을 알리도록 한 판례는?",["Miranda","Dred Scott","Plessy","Gideon"],0,"Miranda v. Arizona(1966)이다."],
+["경제적 여력이 없는 피고인의 국선 변호인 조력권을 확립한 판례는?",["Loving","Gideon","Brown","Plessy"],1,"Gideon v. Wainwright(1963)이다."]
+]},
+{title:"Life of the Party",desc:"연방대법원 임기 마감 파티와 Sotomayor",cards:[
+["파티의 분위기와 장소","격식 있고 엄숙하며 전통적인 분위기. 붉은 카펫, 오크 목재 벽의 역대 대법원장 초상화, 샹들리에, 그랜드 피아노 등이 있었다."],["행사 구성","재판연구원(law clerks)의 패러디 공연과 존 로버츠 대법원장이 진행하는 Jeopardy! 스타일 퀴즈가 열렸다."],["Sotomayor","2009년 최초의 히스패닉 대법관으로 임명되었다. 사교적이며 춤과 양키스 저지 사진으로 화제가 되었다."],["Sotomayor의 행동","재판연구원 공연이 끝날 무렵 직접 살사 음악을 틀고 춤을 추며 파티의 격식과 예법을 깨뜨렸다."],["John Roberts","평소 보수적이고 단정했다. 처음엔 주저하고 어색해했지만 결국 Sotomayor와 춤을 췄다."],["Kennedy와 Stevens","Anthony Kennedy는 지터버그를 췄고, John Paul Stevens도 90세의 나이에 춤에 참여했다."],["Scalia","Sotomayor가 'Nino는 어디 있지?'라고 불러내 춤을 추게 했다. 파티가 끝날 때 Scalia는 그녀가 문제를 일으킬 줄 알았다고 농담했다."],["Ruth Bader Ginsburg","파티 3일 전 남편을 여읜 상태였지만 처음의 망설임 끝에 참여했다. Sotomayor의 손을 잡고 두 뺨을 감싸며 고맙다고 말했다."],["비판","일부는 법원의 품위를 해치고 대법관과 재판연구원 사이의 경계를 모호하게 만들었다고 비판했다."],["글의 핵심 인물상","Sotomayor는 기존 경계를 허물고 관습을 깨며, 남이 정해준 순서를 기다리지 않고 스스로 자신의 위치와 존재감을 정의하는 인물로 그려진다."]
+],quiz:[
+["Sotomayor는 몇 년에 대법관으로 임명되었나?",["1999","2004","2009","2015"],2,"2009년에 최초의 히스패닉 대법관으로 임명되었다."],
+["파티에서 Sotomayor가 직접 튼 음악은?",["재즈","살사","클래식","록"],1,"살사 음악을 틀고 춤을 췄다."],
+["파티에서 퀴즈 대회를 진행한 사람은?",["Scalia","John Roberts","Kennedy","Stevens"],1,"John Roberts 대법원장이 Jeopardy! 스타일 퀴즈를 진행했다."],
+["Sotomayor의 행동에 대한 일부 비판은?",["너무 조용했다","법원의 품위와 경계를 흐렸다","퀴즈를 거부했다","파티에 늦었다"],1,"법원의 품위와 대법관-재판연구원 사이의 경계에 대한 비판이었다."]
+]},
+{title:"Vocabulary",desc:"두 지문 핵심 어휘와 쓰임",cards:[
+["Trappings","(특정 지위·상황에 따르는) 장식, 겉치레"],["Staid","점잖은, 차분하고 보수적인"],["Go viral","온라인에서 빠르게 퍼지다"],["Culmination","정점, 절정, 최종 단계"],["Foibles","사소한 결점, 약점"],["Buttoned-down","매우 단정하고 보수적인"],["Stodgy","고루한, 답답할 정도로 보수적인"],["Relented","마침내 누그러지다, 양보하다"],["Decorum","예의, 품위, 예법"],["Blurring of the lines","경계가 모호해짐"],["Judicial branch","사법부"],["Repugnant to","~에 정면으로 어긋나는, 혐오스러운"],["Nullified","무효화된"],["Dissent","반대 의견; 반대하다"],["Struck down","(법률 등을) 위헌으로 폐지한"],["Incriminate","자기에게 불리한 증거를 대다, 죄를 뒤집어쓰게 하다"]
+],quiz:[
+["'예의·품위·예법'에 해당하는 단어는?",["Foibles","Decorum","Trappings","Culmination"],1,"Decorum = 예의, 품위, 예법."],
+["'온라인에서 빠르게 퍼지다'는?",["go viral","relent","strike down","incriminate"],0,"go viral이다."],
+["'반대 의견'을 뜻하는 단어는?",["dissent","trappings","staid","nullified"],0,"dissent는 반대 의견이다."],
+["'무효화된'에 해당하는 단어는?",["repugnant","nullified","stodgy","buttoned-down"],1,"nullified = 무효화된."]
+]},
+{title:"Long Answer 대비",desc:"시험에 나올 수 있는 서술형 주제",cards:[
+["Lifetime Appointments — 찬성","대법관의 종신 임기는 정치적 압력에서 독립적으로 판단하도록 돕는다. 임기 걱정 없이 헌법과 법에 따라 판결할 수 있고, 사법부의 안정성을 높인다."],["Lifetime Appointments — 반대","종신 임기는 대법관이 너무 오랫동안 권력을 유지하게 할 수 있다. 시대와 사회가 변해도 구성원이 바뀌지 않을 수 있으며, 민주적 책임성이 약해질 수 있다."],["The role of the Supreme Court","대법원은 헌법을 해석하고 법률이나 정부 행위가 헌법에 맞는지 판단한다. Brown 판결은 학교 인종 분리가 위헌임을 밝혔고, Miranda 판결은 체포된 사람의 권리를 보호했다."],["Interpreting the Constitution","대법관들은 헌법의 문구와 의미를 서로 다르게 해석할 수 있어 의견이 갈릴 수 있다. 사회가 변하면서 헌법 원칙을 새로운 상황에 적용하는 방법도 논쟁이 된다."],["Comparing Text","논픽션은 실제 인물·사건·정보를 바탕으로 사실을 전달한다. 'The United States Supreme Court'는 법원과 판례를 설명하는 정보 중심 글이고, 'Life of the Party'는 실제 파티의 장면과 인물의 행동을 중심으로 사건을 이야기한다."]
+],quiz:[]}
+]},
+{id:"kor",name:"국어",desc:"복합 양식 자료 · 주장하는 글 · 현대시",units:[
+{title:"복합 양식 자료",desc:"여러 매체 요소를 함께 활용하는 자료",cards:[
+["복합 양식 자료","문자, 소리, 그림, 사진, 동영상 등이 복합적으로 결합된 자료이다."],["예시","TV는 문자·소리·그림·사진·동영상이 결합될 수 있고, 책은 그림·사진·글이 결합될 수 있다."],["계획하기","주제, 목적, 예상 독자, 글을 실을 매체를 정한다. 핵심은 이 네 가지를 먼저 고려하는 것이다."],["내용 생성하기","주제와 목적에 맞는 자료를 인터넷, 책 등에서 수집한다."],["내용 조직하기","처음에는 흥미를 유발하고, 중간에는 구체적으로 소개하며, 끝에서는 주제를 다시 정리한다."],["자료 활용 과정","주제와 목적에 맞는 자료 찾기 → 적절한 내용 선정 → 출처 기록 → 글의 유형에 맞게 조직 → 구성 단계별 자료 선정."],["소제목","중간 부분을 내용별로 두 부분으로 나누고 소제목을 달아 구분한다."],["고쳐쓰기 핵심","주제에서 벗어난 내용은 없는가? 짜임새 있게 구성되었는가? 이해하기 쉬운가? 복합 양식 자료를 적절히 활용했는가?"]
+],quiz:[
+["복합 양식 자료의 뜻은?",["글만 있는 자료","여러 표현 수단이 결합된 자료","소리만 있는 자료","사진만 있는 자료"],1,"문자, 소리, 그림, 사진, 동영상 등이 복합적으로 결합된 자료다."],
+["글쓰기 계획 단계의 핵심 요소가 아닌 것은?",["주제","목적","예상 독자","글쓴이의 혈액형"],3,"주제, 목적, 예상 독자, 매체를 정한다."],
+["글의 처음 부분에서 주로 할 일은?",["흥미 유발","자료 출처 삭제","주제와 무관한 내용 추가","결론 반복"],0,"처음 부분에서는 독자의 흥미를 유발한다."]
+]},
+{title:"주장하는 글과 설명하는 글",desc:"목적과 특징 비교",cards:[
+["주장하는 글","독자를 설득하는 글이다."],["설명하는 글","정보를 전달하는 글이다."],["주장하는 글의 특징","귀납·연역·논증을 사용하고, 구체적인 사례와 조사 결과를 근거로 타당성을 높인다."],["반론과 반박","예상되는 반론과 그에 대한 반박을 제시하면 주장의 타당성과 설득력을 높일 수 있다."],["디지털 격차 글의 갈래·제재·주제","갈래는 주장하는 글, 제재는 디지털 격차, 주제는 디지털 격차를 줄이기 위해 노력하자이다."],["디지털 격차 글의 구성","서론: 디지털 약자가 생김. 본론: 문제를 설명하고 해결되기만 기다려서는 안 됨. 결론: 디지털 격차를 줄이려 노력하자."]
+],quiz:[
+["주장하는 글의 주된 목적은?",["정보 전달","설득","재미 제공만","사건 기록"],1,"주장하는 글은 독자를 설득한다."],
+["설명하는 글의 목적은?",["설득","정보 전달","비판만 하기","감정 표현"],1,"설명하는 글은 정보를 전달한다."],
+["디지털 격차 글의 주제는?",["기술을 금지하자","디지털 격차를 줄이기 위해 노력하자","인터넷을 없애자","스마트폰을 더 사자"],1,"주제는 디지털 격차를 줄이기 위해 노력하자는 것이다."]
+]},
+{title:"논증과 논증 방법",desc:"주장·이유·근거·반론 및 귀납·연역",cards:[
+["논증","이유나 근거를 들며 논리적으로 주장을 펼치는 것이다."],["주장","글쓴이가 내세우는 의견이다."],["이유","주장을 뒷받침하는 주관적인 생각이다."],["근거","주장을 뒷받침하는 객관적인 정보이다."],["예상 반론","주장·이유·근거에 대해 예상되는 반대 의견이다."],["반박","예상 반론이 타당하지 않음을 근거를 들어 설명하는 것이다."],["귀납","개별적이고 특수한 사실이나 원리에서 일반적이고 보편적인 명제나 법칙을 이끌어 내는 논증 방법."],["연역","일반적이고 보편적인 사실이나 원리에서 개별적인 사실이나 더 특수한 원리를 이끌어 내는 논증 방법."],["논증 평가 기준","주장이 명확한가? 이유와 근거가 주장과 긴밀하게 연결되는가? 반박이 설득력 있는가? 적절한 논증 방법을 사용했는가?"]
+],quiz:[
+["개별적인 사실에서 일반적인 원리를 이끌어 내는 방법은?",["연역","귀납","반박","설명"],1,"귀납은 개별적 사실에서 일반적 원리를 이끌어 낸다."],
+["일반적인 원리에서 개별적인 사실을 이끌어 내는 방법은?",["귀납","연역","반론","비유"],1,"연역은 일반적인 원리에서 개별적인 사실을 이끌어 낸다."],
+["객관적인 정보에 해당하는 논증 요소는?",["주장","이유","근거","반론"],2,"근거는 객관적인 정보다."]
+]},
+{title:"현대시 — 광복 직후의 조국",desc:"시의 갈래·제재·주제·표현 특징",cards:[
+["갈래","현대시, 자유시."],["제재","광복 직후의 조국."],["주제","조국이 완전히 독립된 국가가 되기를 소망함."],["특징 1","시간의 흐름에 따라 전개된다."],["특징 2","사회·문화적 상황을 상징적인 시어로 나타낸다."],["특징 3","대립적인 이미지를 사용한다."],["특징 4","반복적인 표현으로 의미를 강조하고 운율을 형성한다."]
+],quiz:[
+["광복 직후의 조국을 다룬 시의 주제는?",["왕권 강화","완전한 독립 국가에 대한 소망","산업 발전","개인적 사랑"],1,"조국이 완전히 독립된 국가가 되길 소망한다."],
+["이 시의 표현상 특징이 아닌 것은?",["시간 흐름에 따른 전개","상징적 시어","대립적 이미지","반복 표현이 전혀 없음"],3,"반복 표현을 통해 의미를 강조하고 운율을 형성한다."]
+]}
+]},
+{id:"info",name:"정보",desc:"소프트웨어 · 컴퓨터 구조 · 정보 표현",units:[
+{title:"시스템 소프트웨어와 응용 소프트웨어",desc:"개념·역할·예시 구분",cards:[
+["시스템 소프트웨어","컴퓨터 하드웨어를 관리·제어하고 사용자가 컴퓨터를 편리하게 쓰도록 돕는 소프트웨어."],["응용 소프트웨어","문서 작성, 게임, 검색 등 사용자가 특정 작업을 수행하기 위해 만든 프로그램."],["시스템 소프트웨어 비유","집의 기둥, 바닥, 전기·수도 배관 같은 기본 인프라."],["응용 소프트웨어 비유","집 안에 채워 넣는 가구와 가전제품."],["운영체제의 자원 관리","CPU, 메모리, 저장 장치가 여러 프로그램에 공평하고 효율적으로 분배되도록 조율한다."],["운영체제의 인터페이스","마우스 클릭(GUI)이나 터치로 컴퓨터를 쉽게 조작할 수 있는 환경을 제공한다."],["응용 프로그램 지원","응용 프로그램이 하드웨어를 직접 다루지 않고도 실행되도록 환경을 제공한다."],["운영체제 예시","Windows, macOS, Linux."],["응용 소프트웨어 예시","크롬·엣지·사파리, 한글·Word·PowerPoint·Excel, 카카오톡·라인·인스타그램, 유튜브·넷플릭스·게임."]
+],quiz:[
+["컴퓨터 하드웨어를 관리하고 응용 프로그램 실행 환경을 제공하는 것은?",["응용 소프트웨어","시스템 소프트웨어","게임","웹사이트"],1,"시스템 소프트웨어가 하드웨어를 관리한다."],
+["다음 중 응용 소프트웨어는?",["Linux","Windows","크롬","장치 드라이버"],2,"크롬은 인터넷 탐색용 응용 소프트웨어다."],
+["CPU와 메모리 자원을 조율하는 역할은?",["운영체제","게임 앱","문서 파일","웹페이지"],0,"운영체제가 자원을 관리한다."]
+]},
+{title:"슈퍼컴퓨터와 반도체",desc:"슈퍼컴퓨터의 구조와 반도체 제조 과정",cards:[
+["슈퍼컴퓨터","하나의 단일 컴퓨터라기보다 수만 대의 고성능 컴퓨터 부품을 초고속 통신망으로 연결한 거대한 시스템이다."],["슈퍼컴퓨터 활용","날씨 예측, 우주 연구, 지진 연구 등에 사용된다."],["1단계 — 웨이퍼","거울처럼 반짝이는 둥근 실리콘 판을 준비한다. 미세한 트랜지스터를 새길 바탕이다."],["2단계 — 감광액","빛에 반응하는 특수 용액을 웨이퍼에 얇고 균일하게 바른다."],["3단계 — 노광과 현상","노광 장비로 자외선을 쏘아 초미세 회로 설계도를 웨이퍼에 옮긴다."],["4단계 — 칩 자르기","웨이퍼에 만들어진 여러 칩을 다이아몬드 칼이나 레이저로 잘라낸다."],["5단계 — 패키징","칩에 전기가 통하는 연결 부분을 붙이고 보호 덮개를 씌워 제품 형태로 만든다."]
+],quiz:[
+["슈퍼컴퓨터가 주로 활용되는 분야는?",["문서 편집","날씨·우주·지진 연구","메신저","사진 필터"],1,"대규모 계산이 필요한 연구에 활용된다."],
+["반도체 제조에서 빛에 반응하는 용액을 바르는 단계는?",["패키징","감광액 도포","칩 자르기","조립"],1,"웨이퍼에 감광액을 얇게 바른다."],
+["회로 설계도를 웨이퍼에 빛으로 옮기는 과정은?",["노광","패키징","절단","배송"],0,"노광 장비로 자외선을 쏘아 회로 패턴을 옮긴다."]
+]},
+{title:"스택과 큐",desc:"자료 구조의 처리 순서",cards:[
+["스택 Stack","후입선출(LIFO, Last In First Out). 나중에 들어간 데이터가 먼저 나온다."],["Push","스택에 데이터를 넣는 연산."],["Pop","스택에서 데이터를 꺼내는 연산."],["Top","현재 스택의 가장 위쪽 위치를 가리키는 값/위치."],["스택 예시","프링글스 통처럼 마지막에 넣은 과자를 먼저 꺼낸다. Ctrl+Z 실행 취소도 예시로 볼 수 있다."],["큐 Queue","선입선출(FIFO, First In First Out). 먼저 들어간 데이터가 먼저 나온다."],["Enqueue","큐의 뒤쪽에 데이터를 추가하는 연산."],["Dequeue","큐의 앞쪽에서 데이터를 꺼내는 연산."],["큐 예시","급식 줄처럼 먼저 선 사람이 먼저 배식받는다."]
+],quiz:[
+["나중에 들어간 데이터가 먼저 나오는 자료 구조는?",["큐","스택","배열","트리"],1,"스택은 후입선출(LIFO)이다."],
+["큐에서 데이터를 추가하는 연산은?",["Pop","Dequeue","Enqueue","Top"],2,"Enqueue는 큐의 뒤에 추가한다."],
+["먼저 들어간 데이터가 먼저 나오는 것은?",["LIFO","FIFO","CPU","GUI"],1,"큐는 FIFO이다."]
+]},
+{title:"비트와 바이트",desc:"2진수와 문자 표현",cards:[
+["컴퓨터의 기본 표현","컴퓨터는 전기가 켜짐(on)=1, 꺼짐(off)=0으로 정보를 표현한다."],["비트 Bit","0 또는 1 한 가지를 표현하는 정보의 최소 단위."],["n개의 비트","표현할 수 있는 경우의 수는 2ⁿ이다."],["비트 개수별 경우의 수","1비트=2가지, 2비트=4가지, 3비트=8가지, 4비트=16가지."],["8비트","2⁸=256가지 상태를 표현할 수 있다."],["ASCII 예시","01000001=A, 01000010=B, 01000011=C, 01000100=D."],["트랜지스터","CPU 안에서 스위치처럼 작동하며 비트 표현을 구현하는 부품이다."],["바이트","8bit = 1byte. 필기 기준으로 영어·숫자 1글자는 8bit, 한글 등은 24bit로 정리되어 있다."]
+],quiz:[
+["비트 4개로 표현할 수 있는 경우의 수는?",["4","8","16","32"],2,"2⁴=16가지다."],
+["8bit는 몇 byte인가?",["1","2","4","8"],0,"8bit=1byte."],
+["01000001은 필기에서 어떤 글자로 제시되었나?",["A","B","C","D"],0,"01000001은 A다."]
+]}
+]},
+{id:"math",name:"수학",desc:"8.1–8.5 다항식 · 11.1–11.3 확률",units:[
+{title:"8.1 다항식의 덧셈과 뺄셈",desc:"항·차수·표준형·동류항",cards:[
+["Term (항)","다항식을 이루는 각각의 부분이다."],["Monomial (단항식)","수, 변수 또는 수와 하나 이상의 변수의 곱으로 이루어진 식. 변수의 지수는 0 이상의 정수여야 한다."],["단항식이 아닌 예","5+x(변수의 합), 2/x(분모에 변수), 4ᵃ(지수가 변수), x⁻¹(음수 지수)."],["단항식의 차수","포함된 변수들의 지수의 합. 예: 12ab²의 차수는 1+2=3."],["상수의 차수","0이 아닌 상수의 차수는 0, 상수 0의 차수는 정의되지 않는다."],["Standard Form","항을 차수가 높은 것부터 낮은 순서로 왼쪽에서 오른쪽으로 정렬한 형태."],["다항식의 차수","다항식에 포함된 항 중 가장 높은 차수."],["Leading Coefficient","표준형으로 정리했을 때 첫 번째 항의 계수."],["항의 개수 분류","Monomial=1항, Binomial=2항, Trinomial=3항."],["Like Terms","변수와 지수가 완전히 같은 항. 동류항끼리 묶어 계산한다."],["덧셈 예시","(3x²+x−6)+(x²+4x+10)=4x²+5x+4."],["뺄셈 핵심","빼는 다항식의 모든 항에 −1을 분배해 부호를 바꾼 뒤 덧셈으로 계산한다."],["뺄셈 예시","(4n²+5)−(−2n²+2n−4)=4n²+5+2n²−2n+4=6n²−2n+9."]
+],quiz:[
+["12ab²의 차수는?",["1","2","3","4"],2,"변수 지수의 합은 1+2=3이다."],
+["다항식의 차수는 무엇으로 결정되는가?",["가장 작은 차수","가장 큰 차수","항의 개수","상수항"],1,"가장 높은 차수를 가진 항의 차수다."],
+["동류항의 조건은?",["계수만 같음","변수와 지수가 같음","상수항만 같음","차수만 다름"],1,"변수와 지수가 완전히 같아야 한다."],
+["(4n²+5)−(−2n²+2n−4)의 결과는?",["6n²−2n+9","2n²+2n+1","6n²+2n+9","2n²−2n+9"],0,"빼는 식의 부호를 모두 바꾸면 4n²+5+2n²−2n+4이다."]
+]},
+{title:"8.2 다항식의 곱셈",desc:"지수 법칙·분배법칙·박스법·FOIL",cards:[
+["Product of Powers","밑이 같은 거듭제곱을 곱할 때 지수를 더한다: aᵐaⁿ=aᵐ⁺ⁿ."],["곱셈 기본","계수는 곱하고, 같은 밑의 지수는 더한다."],["분배 법칙","단항식을 다항식의 모든 항에 각각 곱한다."],["분배 예시","2x³(x³+3x²−2x+5)=2x⁶+6x⁵−4x⁴+10x³."],["Table/Box Method","격자 표를 만들어 각 항의 곱을 칸마다 적는다. 부호 실수와 항 누락을 줄이는 데 유용하다."],["FOIL","이항식×이항식에서 First, Outer, Inner, Last 순서로 곱한다."],["FOIL 예시","(2x+3)(4x+1)=8x²+2x+12x+3=8x²+14x+3."],["가로셈·세로셈","삼항식 이상의 복잡한 곱셈에서 항을 맞춰 정리하는 방식."]
+],quiz:[
+["aᵐ×aⁿ은?",["aᵐⁿ","aᵐ⁺ⁿ","aᵐ⁻ⁿ","2aᵐ⁺ⁿ"],1,"같은 밑의 곱셈은 지수를 더한다."],
+["FOIL의 O는?",["Odd","Outer","Only","Order"],1,"Outer는 바깥쪽 항끼리 곱한다."],
+["(2x+3)(4x+1)의 결과는?",["8x²+14x+3","8x²+5x+3","6x²+14x+1","8x²+2x+3"],0,"FOIL로 전개한 뒤 동류항을 합치면 된다."]
+]},
+{title:"8.3 특수 곱셈 공식",desc:"합의 제곱·차의 제곱·합차 공식",cards:[
+["합의 제곱","(a+b)²=a²+2ab+b²."],["합의 제곱 의미","첫 항의 제곱 + 두 항의 곱의 2배 + 두 번째 항의 제곱."],["합의 제곱 예시","(x+5)²=x²+10x+25."],["차의 제곱","(a−b)²=a²−2ab+b²."],["차의 제곱 예시","(2x−3)²=4x²−12x+9."],["자주 하는 실수","(a+b)²은 a²+b²가 아니다. 가운데 항 2ab를 반드시 포함한다."],["합과 차의 곱","(a+b)(a−b)=a²−b²."],["제곱의 차 원리","FOIL로 전개하면 바깥쪽 곱과 안쪽 곱이 서로 상쇄되어 가운데 항이 0이 된다."],["합차 예시","(t+5)(t−5)=t²−25, (3x+y)(3x−y)=9x²−y²."]
+],quiz:[
+["(a+b)²의 공식은?",["a²+b²","a²+2ab+b²","a²−2ab+b²","a²−b²"],1,"합의 제곱은 가운데 항이 +2ab다."],
+["(a−b)²의 공식은?",["a²−2ab+b²","a²+2ab+b²","a²−b²","a²+b²"],0,"차의 제곱은 가운데 항이 −2ab다."],
+["(x+7)(x−7)은?",["x²+49","x²−14x+49","x²−49","x²+14x−49"],2,"합과 차의 곱은 제곱의 차다."]
+]},
+{title:"8.4 인수분해된 방정식 풀기",desc:"영곱 성질과 GCF",cards:[
+["인수분해","다항식의 곱셈 전개를 거꾸로 되돌려 곱의 형태로 나타내는 과정."],["Zero-Product Property","두 실수의 곱이 0이면 적어도 하나는 0이다. ab=0이면 a=0 또는 b=0."],["영곱 성질 예시","(x−4)(x+2)=0이면 x−4=0 또는 x+2=0이므로 x=4 또는 x=−2."],["GCF","다항식의 각 항을 나누어 떨어지게 하는 가장 큰 공통 단항식."],["GCF 예시","12x+42y=6(2x+7y)."],["방정식 풀이 순서","먼저 한쪽을 0으로 만든 다음 GCF를 묶고, 각 인수를 0으로 놓아 푼다."],["GCF 변수 지수","공통 변수 중 가장 낮은 지수를 선택한다. 예: 18x⁸−9x⁴−6x³의 변수 GCF는 x³."],["부호 주의","(z−15)(z+21)=0이면 z=15 또는 z=−21. 괄호 안 상수의 부호를 반대로 바꾼다."]
+],quiz:[
+["ab=0일 때 옳은 것은?",["a=b","a=0 또는 b=0","a와 b 모두 1","해가 없음"],1,"영곱 성질에 따라 적어도 하나가 0이다."],
+["(x−4)(x+2)=0의 해는?",["4, 2","−4, 2","4, −2","−4, −2"],2,"x−4=0 또는 x+2=0이다."],
+["18x⁸−9x⁴−6x³의 변수 GCF는?",["x","x²","x³","x⁸"],2,"가장 낮은 공통 지수인 x³이다."]
+]},
+{title:"8.5 이차삼항식 인수분해",desc:"x²+bx+c를 두 이항식으로",cards:[
+["기본 형태","x²+bx+c를 (x+p)(x+q) 형태로 인수분해한다."],["핵심 규칙","p+q=b이고 p×q=c인 두 수를 찾는다."],["양수·양수","b가 양수이고 c가 양수이면 두 수 모두 양수. 예: x²+5x+6=(x+2)(x+3)."],["음수·양수","b가 음수이고 c가 양수이면 두 수 모두 음수. 예: n²−6n+8=(n−4)(n−2)."],["양수·음수","c가 음수이면 두 수의 부호가 다르다. b가 양수이면 절댓값이 큰 수에 +를 붙인다."],["음수·음수","c가 음수이고 b가 음수이면 절댓값이 큰 수에 −를 붙인다."],["예시 1","y²+2y−15=(y+5)(y−3). 곱은 −15, 합은 +2."],["예시 2","x²−x−6=(x−3)(x+2). 곱은 −6, 합은 −1."]
+],quiz:[
+["x²+11x+18의 인수분해는?",["(x+9)(x+2)","(x+6)(x+3)","(x−9)(x−2)","(x+18)(x+1)"],0,"9+2=11이고 9×2=18이다."],
+["x²−6x+8의 인수분해는?",["(x+4)(x+2)","(x−4)(x−2)","(x−8)(x+1)","(x+8)(x−1)"],1,"−4+(−2)=−6, (−4)(−2)=8."],
+["c가 음수일 때 p와 q의 부호는?",["둘 다 양수","둘 다 음수","서로 다름","항상 0"],2,"곱이 음수이므로 두 수의 부호가 다르다."]
+]},
+{title:"11.1 확률과 Odds",desc:"이론적·실험적 확률과 odds",cards:[
+["Outcome / Event","Outcome은 결과, Event는 사건."],["Sample Space","나올 수 있는 모든 결과의 집합."],["Probability","사건이 일어날 가능성. 0은 불가능, 1은 확실."],["확률의 기준","P=0 불가능, P=0.25 가능성이 낮음, P=0.5 반반, P=0.75 가능성이 높음, P=1 확실."],["Theoretical Probability","실험하지 않고 수학적 계산과 논리적 추론으로 구한다: 원하는 결과 수 ÷ 전체 결과 수."],["Experimental Probability","실제 실험이나 관찰을 바탕으로 구한다: 성공 횟수 ÷ 시행 횟수."],["Odds","사건이 일어날 경우의 수와 일어나지 않을 경우의 수의 비율."],["Odds in Favor","원하는 결과 수 ÷ 원하지 않는 결과 수."],["Odds Against","원하지 않는 결과 수 ÷ 원하는 결과 수."],["Probability vs Odds","Probability는 전체 중 성공의 비율, odds는 성공 대 실패의 비율이다."]
+],quiz:[
+["이론적 확률 공식은?",["성공÷시행","원하는 결과÷전체 결과","실패÷성공","전체÷원하는 결과"],1,"이론적 확률은 favorable outcomes / total outcomes다."],
+["실험적 확률 공식은?",["성공 횟수÷시행 횟수","원하는 결과÷전체 결과","전체÷실패","실패÷전체"],0,"실제로 실험한 성공 횟수를 전체 시행 횟수로 나눈다."],
+["Odds in favor는?",["실패÷성공","성공÷실패","성공÷전체","전체÷성공"],1,"원하는 결과 수를 원하지 않는 결과 수로 나눈다."]
+]},
+{title:"11.2 순열",desc:"순서가 중요할 때",cards:[
+["Permutation 순열","순서가 다르면 다른 것으로 세는 배열 방법."],["Factorial","n!은 n부터 1까지 모든 자연수를 곱한 것."],["nPn","전부를 배열하는 경우: nPn=n!."],["nPr","일부를 뽑아 순서대로 배열: nPr=n!/(n−r)!."],["4P4 예시","4!=4×3×2×1=24."],["4P2 예시","4!/(4−2)!=4×3=12."],["판단 예시","친구 5명이 한 줄로 서서 사진을 찍는 경우는 순열이다."]
+],quiz:[
+["순열은 무엇을 중요하게 생각하는가?",["구성원만","순서","색깔만","크기만"],1,"순열은 순서가 다르면 다른 경우로 센다."],
+["4P2의 값은?",["6","8","12","24"],2,"4×3=12."],
+["nPr 공식은?",["n!/(n−r)!","n!/r!","r!/(n−r)!","n×r"],0,"nPr=n!/(n−r)!이다."]
+]},
+{title:"11.3 조합",desc:"순서가 중요하지 않을 때",cards:[
+["Combination 조합","순서를 생각하지 않고 구성원만 같으면 같은 경우로 세는 방법."],["조합 공식","nCr=n!/[r!(n−r)!]."],["4C2 예시","4!/[2!×2!]=6."],["조합 판단","여러 사람 중 팀원을 뽑는 것처럼 누가 먼저 뽑혔는지가 중요하지 않은 상황."],["순열과 조합 비교","순열: 줄 서기처럼 순서가 중요함. 조합: 팀 구성처럼 구성원만 중요함."],["필기 예시의 구분","친구 5명이 한 줄로 서서 사진 찍기=순열. 숫자 1~9 중 4개를 뽑아 비밀번호를 만드는 상황=필기에서는 조합 예시로 제시됨."]
+],quiz:[
+["조합에서 중요하지 않은 것은?",["구성원","뽑힌 개수","순서","선택 대상"],2,"조합은 순서를 고려하지 않는다."],
+["4C2의 값은?",["4","6","8","12"],1,"4C2=6."],
+["한 줄로 서서 사진 찍는 경우는?",["조합","순열","확률","Odds"],1,"서 있는 순서가 달라지면 다른 배열이므로 순열이다."]
+]}
+]}
+,
+{id:"hist",name:"역사",desc:"통일 신라 · 발해 · 후삼국 · 고려 · 조선 건국",units:[
+{title:"통일 신라와 발해",desc:"왕권 강화와 통치 체제, 발해의 발전",cards:[
+["태종 무열왕","진골 출신으로 왕위에 올랐으며, 무열왕 직계 후손들이 왕위를 계승하며 왕권을 강화했다."],["문무왕","고구려 정벌과 나당 전쟁 승리로 삼국 통일을 완성했다. 옛 고구려·백제 귀족에게 관직을 주어 신라 귀족을 견제했다."],["신문왕","김흠돌의 난을 진압해 진골 귀족을 억제했다. 녹읍을 폐지하고 관료전을 지급해 농민 부담을 줄이고 국가 재정을 확충했다."],["통일 신라 지방 행정","전국을 9주로 나누고 군·현에 지방관을 파견했다. 5소경은 수도가 동남쪽에 치우친 단점을 보완하기 위해 설치했다. 촌은 촌주가 다스렸다."],["통일 신라 군사 제도","중앙군은 9서당으로 신라인·옛 고구려인·백제인·말갈인을 포함해 민족 융합을 도모했다. 지방군은 10정이며 한주에는 2정을 배치했다."],["발해 무왕","돌궐·일본과 친선 관계를 유지하고 당·신라를 견제했다. 장문휴를 보내 당의 등주를 공격했다."],["발해 문왕","당·신라와 친선 관계를 유지했다. 수도를 중경에서 상경으로 옮기고 교통로를 열어 신라와 교류했다."],["발해 선왕","대부분의 말갈족을 복속하고 최대 영토를 확장했다. 발해의 전성기로 당에서 해동성국이라 불렸다."],["발해의 멸망","지배층 내분으로 국력이 약해진 가운데 거란의 침략으로 926년 멸망했다. 부흥 운동은 실패했고 많은 유민이 고려로 망명했다."],["발해의 통치 체제","당의 제도를 받아들여 3성 6부를 두었지만 명칭과 운영 방식에서 독자성을 유지했다. 3성은 정당성·선조성·중대성, 6부는 행정 실무를 담당했다."]
+],quiz:[
+["신문왕이 폐지한 귀족의 경제적 기반은?",["관료전","녹읍","과전법","호패법"],1,"신문왕은 녹읍을 폐지하고 관료전을 지급했다."],
+["통일 신라의 중앙군은?",["10정","9서당","5소경","12목"],1,"9서당은 중앙군이다."],
+["발해의 전성기를 이끈 왕은?",["무왕","문왕","선왕","대조영"],2,"선왕 때 최대 영토를 확장했다."],
+["발해가 멸망한 해는?",["668년","698년","926년","935년"],2,"발해는 926년 거란의 침략으로 멸망했다."],
+["발해의 중앙 통치 조직은?",["2성 6부","3성 6부","5경 9주","6조 직계제"],1,"당의 제도를 수용해 3성 6부를 두었다."]
+]},
+{title:"후삼국과 고려의 후삼국 통일",desc:"호족 성장부터 태조·광종·성종의 정책",cards:[
+["신라 말의 혼란","혜공왕 피살로 무열왕계 왕위 세습이 끊기고 왕위 다툼이 심해졌다. 김헌창의 난과 장보고의 반란도 일어났다."],["농민 봉기","자연재해, 진골 귀족의 수탈, 정부의 세금 독촉으로 원종과 애노의 난을 시작으로 농민 봉기가 확산됐다."],["호족","중앙 정부의 지방 통치력이 약해진 틈에 성장한 반독립적 지방 세력. 성을 쌓고 군대를 거느렸으며 성주·장군이라 칭했다."],["6두품","골품제의 한계를 비판하고 새로운 정치 이념을 제시했다. 최치원은 진성여왕에게 시무 10여 조를 올렸으나 개혁은 좌절됐다."],["후백제와 후고구려","견훤은 900년 후백제를 세웠고, 궁예는 901년 후고구려를 세웠다. 궁예는 수도를 철원으로 옮기고 국호를 마진·태봉으로 바꾸었다."],["고려 건국","왕건이 궁예를 몰아내고 즉위한 뒤 국호를 고려로 바꾸고 철원에서 송악(개경)으로 천도했다."],["후삼국 통일","고창 전투에서 승리하고 견훤이 고려에 귀순했다. 신라 경순왕은 935년 고려에 항복했고, 이후 고려가 후백제를 격파해 후삼국을 통일했다."],["후삼국 통일의 의의","신라·후백제 유민뿐 아니라 발해 유민도 포용했다. 골품제의 한계를 넘어 새로운 관료층이 형성됐다."],["태조 왕건의 정책","세금 감면과 빈민 구제로 민생을 안정시켰다. 혼인과 왕씨 성 하사로 호족을 포섭하고, 기인 제도로 견제했다. 북진 정책, 연등회·팔관회, 훈요 10조도 추진했다."],["광종의 정책","노비안검법과 과거제를 시행해 왕권을 강화했다."],["성종의 정책","최승로의 시무 28조를 받아들여 유교를 통치 이념으로 삼고, 지방에 12목을 설치해 지방관을 파견했다."]
+],quiz:[
+["후백제를 건국한 인물은?",["궁예","왕건","견훤","최치원"],2,"견훤이 후백제를 건국했다."],
+["후고구려를 건국한 인물은?",["궁예","견훤","왕건","강감찬"],0,"궁예가 901년 후고구려를 세웠다."],
+["호족을 견제하기 위해 태조가 시행한 제도는?",["과거제","기인 제도","노비안검법","호패법"],1,"기인 제도는 호족 세력을 통제하기 위한 정책이다."],
+["광종의 정책으로 옳은 것은?",["12목 설치","경국대전 완성","노비안검법과 과거제","녹읍 폐지"],2,"광종은 노비안검법과 과거제를 시행했다."]
+]},
+{title:"문벌 사회와 무신 정권",desc:"문벌의 성장과 저항, 무신 정변",cards:[
+["문벌","성종 대 이후 과거와 음서로 여러 대에 걸쳐 고위 관직을 차지하고, 왕실 및 다른 문벌과 혼인해 세력을 확대했다."],["이자겸의 난 (1126)","인종 때 이자겸이 권력을 독점하고 척준경과 함께 난을 일으켜 왕권을 위협했다. 인종은 이자겸 세력의 내부 분열을 이용해 진압했다."],["묘청의 서경 천도 운동 (1135)","정지상 등 서경 세력은 풍수지리설을 내세워 서경 천도와 금 정벌을 주장했다. 김부식 등 개경 문벌 귀족과 대립했고, 묘청의 반란은 관군에 진압됐다."],["무신정변 (1170)","무신에 대한 차별 대우를 배경으로 정중부·이의방 등이 문신을 제거하고 권력을 장악했다."],["최씨 무신 정권","최충헌이 집권한 뒤 최우가 권력을 계승했다. 삼별초가 대표적으로 언급된다."],["하층민 봉기","지배층의 수탈에 맞서 사노비 만적의 봉기 등이 일어났다. 무신 정권을 비판하고 하층민의 의식을 보여 주었다."]
+],quiz:[
+["이자겸의 난이 일어난 해는?",["1107","1126","1135","1170"],1,"이자겸의 난은 1126년이다."],
+["서경 천도와 금 정벌을 주장한 운동은?",["만적의 봉기","묘청의 서경 천도 운동","무신정변","위화도 회군"],1,"묘청 등 서경 세력이 서경 천도와 금 정벌을 주장했다."],
+["무신정변이 일어난 해는?",["1126","1135","1170","1231"],2,"무신정변은 1170년이다."]
+]},
+{title:"대외 관계와 원의 간섭",desc:"거란·여진·몽골과의 관계, 공민왕 개혁",cards:[
+["거란 1차 침입","서희가 소손녕과 외교 담판을 벌여 강동 6주를 확보했다."],["거란 2차·3차 침입","필기에서는 1·2차 대응 인물로 서희, 3차 침입의 귀주 대첩 인물로 강감찬을 정리한다."],["금의 성장","금은 거란(요)을 정복하고 송을 제압한 뒤 고려에 군신 관계를 요구했다. 이자겸 등 당시 권력자가 이를 수용했다."],["몽골 침략과 고려의 저항","몽골 사신 피살을 구실로 침입했다. 최우는 몽골의 수군이 약한 점을 이용해 강화도로 천도했다."],["고려의 항전","김윤후는 처인성·충주성 전투 등에서 활약했다. 몽골을 물리치려는 염원으로 팔만대장경을 제작했다."],["몽골과의 강화","최씨 무신 정권이 무너진 뒤 고려 정부가 몽골과 강화를 맺고 약 10년 뒤 개경으로 환도했다."],["원의 내정 간섭","쌍성총관부(화주), 동녕부(서경), 탐라총관부(제주)를 설치했다. 정동행성을 두고 고려의 왕위 계승과 내정에 간섭했다."],["부마국 체제","고려 왕이 원 황제의 딸과 혼인하고 왕실의 호칭과 위상이 낮아지는 등 원의 영향 아래 놓였다."],["인적·물적 수탈","은·매·가죽·인삼 등의 공물과 공녀·내관 등을 원에 바쳤다."],["권문세족","원과 연결된 세력이 고위 관직과 권력을 독점하고 부정부패와 토지 수탈을 자행했다. 농민이 몰락하고 국가 재정이 어려워졌다."],["공민왕의 반원 정책","몽골식 변발과 옷을 금지하고 기철 세력을 숙청했으며, 정동행성의 일부 기능을 폐지하고 쌍성총관부를 공격했다."],["공민왕의 내정 개혁","신돈을 등용하고 전민변정도감을 설치해 권문세족의 경제력을 약화시키려 했다. 권문세족의 반발로 개혁은 어려움을 겪었다."],["신진사대부","고려 말 성리학을 바탕으로 성장해 권문세족을 비판하고 고려 말 개혁과 조선 건국을 주도했다. 친명 정책을 주장했다."],["신흥 무인 세력","홍건적과 왜구를 격퇴하는 과정에서 성장했다. 최영·이성계 등이 활약했다."]
+],quiz:[
+["거란 1차 침입 때 외교 담판을 벌인 인물은?",["강감찬","서희","김윤후","최영"],1,"서희가 소손녕과 담판해 강동 6주를 확보했다."],
+["귀주 대첩에서 활약한 인물은?",["서희","강감찬","이성계","최우"],1,"강감찬이 거란의 3차 침입을 물리쳤다."],
+["몽골 침입 때 강화도로 천도한 인물은?",["최우","왕건","공민왕","광종"],0,"최우가 강화도로 천도했다."],
+["원의 내정 간섭 기구는?",["집사부","정동행성","홍문관","집현전"],1,"정동행성은 원이 고려 내정에 간섭하기 위해 설치했다."],
+["공민왕이 설치한 개혁 기구는?",["전민변정도감","삼별초","9서당","의정부"],0,"전민변정도감으로 권문세족의 경제력을 약화시키려 했다."]
+]},
+{title:"조선의 건국과 체제 정비",desc:"위화도 회군부터 경국대전 완성까지",cards:[
+["위화도 회군 (1388)","요동 정벌을 추진하던 이성계가 위화도에서 회군해 정국을 장악했다."],["과전법 (1391)","전·현직 관료에게 토지에서 조세를 거둘 수 있는 수조권을 나누어 주었다. 신진사대부의 경제 기반과 국가 재정을 마련했다."],["신진사대부의 분화","새 왕조를 세우자는 세력과 고려 왕조를 유지하자는 세력으로 나뉘었다."],["조선 건국 (1392)","이성계를 왕으로 추대해 조선을 건국했다. 1394년 한양으로 천도하고 유교 이념을 강조했다."],["태종","왕권 강화를 위해 6조 직계제를 실시하고, 인구 파악과 세금 징수를 쉽게 하려고 호패법을 시행했다."],["세종","집현전을 운영하고 유교적 이상 정치를 추구했다. 의정부 서사제를 실시했다."],["세조","집현전과 경연을 폐지하고 6조 직계제를 다시 실시했다."],["성종","홍문관을 설치하고 경연을 중시했다. 경국대전을 완성해 유교적 법치 국가의 토대를 마련했다."]
+],quiz:[
+["위화도 회군이 일어난 해는?",["1351","1388","1391","1392"],1,"위화도 회군은 1388년이다."],
+["과전법의 핵심은?",["노비 해방","관료에게 수조권 지급","왕위 계승 규칙","지방군 편성"],1,"전·현직 관료에게 수조권을 나누어 주었다."],
+["조선 건국 연도는?",["1388","1391","1392","1394"],2,"조선은 1392년에 건국되었다."],
+["경국대전을 완성한 왕은?",["태종","세종","세조","성종"],3,"성종 때 경국대전이 완성되었다."]
+]}
+]}];
+let subjectIndex=0, unitIndex=0, mode="notes", flashIndex=0, quizIndex=0, selected=-1, answered=false, correctCount=0, completed=new Set();
+const $=id=>document.getElementById(id);
+function current(){return subjects[subjectIndex].units[unitIndex]}
+function renderSubjects(){ $("subjectbar").innerHTML=subjects.map((s,i)=>`<button class="subject ${i===subjectIndex?'active':''}" onclick="selectSubject(${i})">${s.name}</button>`).join("");}
+function selectSubject(i){subjectIndex=i;unitIndex=0;flashIndex=0;quizIndex=0;mode="notes";renderAll()}
+function renderNav(){ $("sideTitle").textContent=subjects[subjectIndex].name+" 단원";$("nav").innerHTML=subjects[subjectIndex].units.map((u,i)=>`<button class="navitem ${i===unitIndex?'active':''}" onclick="selectUnit(${i})">${String(i+1).padStart(2,'0')} · ${u.title}</button>`).join("");}
+function selectUnit(i){unitIndex=i;flashIndex=0;quizIndex=0;mode="notes";renderAll()}
+function setMode(m){mode=m;$("notesView").classList.toggle("hidden",m!=="notes");$("flashView").classList.toggle("hidden",m!=="flash");$("quizView").classList.toggle("hidden",m!=="quiz");$("search").classList.toggle("hidden",m!=="notes");$("notesBtn").classList.toggle("primary",m==="notes");$("flashBtn").classList.toggle("primary",m==="flash");$("quizBtn").classList.toggle("primary",m==="quiz");if(m==="notes")renderNotes();if(m==="flash")renderFlash();if(m==="quiz")renderQuiz();}
+function renderAll(){renderSubjects();renderNav();$("kicker").textContent=subjects[subjectIndex].name.toUpperCase()+" · STUDY";$("title").textContent=current().title;$("desc").textContent=current().desc;setMode(mode);$("search").value="";}
+function renderNotes(){const term=$("search").value.toLowerCase();let cards=current().cards.filter(c=>(c[0]+" "+c[1]).toLowerCase().includes(term));$("notesView").innerHTML=cards.length?`<div class="cards">${cards.map(c=>`<article class="card"><span class="tag">KEY CONCEPT</span><h4>${esc(c[0])}</h4><p>${esc(c[1])}</p></article>`).join("")}</div>`:`<div class="empty">검색 결과가 없어. 다른 단어로 검색해 봐.</div>`;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderFlash(){let a=current().cards;flashIndex=Math.min(flashIndex,a.length-1);let c=a[flashIndex];$("flashView").innerHTML=`<div class="flash" onclick="flipFlash()"><small>FLASH CARD · TAP TO FLIP</small><strong id="flashText">${esc(c[0])}</strong><span id="flashHint">카드를 눌러 설명 확인하기</span></div><div class="flashcontrols"><button class="btn" onclick="prevFlash()">← 이전</button><span class="counter">${flashIndex+1} / ${a.length}</span><button class="btn primary" onclick="nextFlash()">다음 →</button></div><div class="note">앞면의 개념을 먼저 떠올린 뒤 카드를 눌러 뒷면을 확인해 봐.</div>`;}
+let flipped=false;function flipFlash(){let c=current().cards[flashIndex];flipped=!flipped;$("flashText").textContent=flipped?c[1]:c[0];$("flashHint").textContent=flipped?"눌러서 개념으로 돌아가기":"카드를 눌러 설명 확인하기";}
+function prevFlash(){flashIndex=(flashIndex-1+current().cards.length)%current().cards.length;flipped=false;renderFlash()}
+function nextFlash(){flashIndex=(flashIndex+1)%current().cards.length;flipped=false;renderFlash()}
+function renderQuiz(){let qs=current().quiz;if(!qs.length){$("quizView").innerHTML='<div class="empty">이 단원에는 퀴즈가 아직 없어. 핵심 정리와 암기 카드로 복습해 봐.</div>';return;}if(quizIndex>=qs.length){$("quizView").innerHTML=`<div class="quizbox"><div class="qmeta">QUIZ COMPLETE</div><h3>퀴즈 끝!</h3><div class="score">${correctCount} / ${qs.length} 정답</div><p class="desc">틀린 문제는 핵심 정리와 암기 카드로 다시 확인하자.</p><button class="btn primary" onclick="restartQuiz()">다시 풀기</button></div>`;completed.add(subjectIndex+"-"+unitIndex);updateProgress();return;}let q=qs[quizIndex];$("quizView").innerHTML=`<div class="quizbox"><div class="qmeta">QUESTION ${quizIndex+1} / ${qs.length}</div><div class="question">${esc(q[0])}</div><div class="choices">${q[1].map((x,i)=>`<button class="choice ${selected===i?'selected':''}" ${answered?'disabled':''} onclick="answer(${i})">${i+1}. ${esc(x)}</button>`).join("")}</div>${answered?`<div class="feedback" style="color:${selected===q[2]?'var(--green)':'var(--red)'}"><b>${selected===q[2]?'정답!':'아쉽다! 정답: '+q[1][q[2]]}</b><br>${esc(q[3])}</div><div style="margin-top:15px"><button class="btn primary" onclick="nextQuestion()">${quizIndex===qs.length-1?'결과 보기':'다음 문제 →'}</button></div>`:''}</div>`;}
+function answer(i){if(answered)return;selected=i;answered=true;if(i===current().quiz[quizIndex][2])correctCount++;renderQuiz()}
+function nextQuestion(){quizIndex++;selected=-1;answered=false;renderQuiz()}
+function restartQuiz(){quizIndex=0;selected=-1;answered=false;correctCount=0;renderQuiz()}
+function updateProgress(){let total=subjects.reduce((n,s)=>n+s.units.filter(u=>u.quiz.length).length,0);let pct=Math.round(completed.size/total*100);$("progressText").textContent=pct+"%";$("progressFill").style.width=pct+"%";}
+$("notesBtn").onclick=()=>setMode("notes");$("flashBtn").onclick=()=>setMode("flash");$("quizBtn").onclick=()=>setMode("quiz");$("search").addEventListener("input",renderNotes);
+renderAll();updateProgress();
+</script>
+</body></html>
